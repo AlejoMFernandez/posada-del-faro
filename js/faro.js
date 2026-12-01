@@ -153,7 +153,7 @@
     $$('.cat', elCats).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === S.cat)));
     elDesc.textContent = c.desc;
     F.total.classList.remove('cambio');
-    let aviso = 'Reserva por WhatsApp · ocupación de ejemplo'; let alerta = false;
+    let aviso = 'Tocá otro día para cambiar · ocupación de ejemplo'; let alerta = false;
     if (S.ci != null && S.co != null) {
       const q = cotizar(S.cat, S.ci, S.co, S.cama);
       F.fechas.textContent = `${corta(S.ci)}  →  ${corta(S.co)}`;
@@ -271,7 +271,7 @@
     d: [['img/d-atardecer-900.webp', 'img/d-atardecer-1440.webp'], ['img/d-gazebo-900.webp', 'img/d-gazebo-1080.webp'], ['img/d-pileta-900.webp', 'img/d-pileta-1080.webp']],
     m: [['img/m-entrada-600.webp', 'img/m-entrada-900.webp'], ['img/m-patio-600.webp', 'img/m-patio-900.webp'], ['img/m-fachada-600.webp', 'img/m-fachada-900.webp']],
   };
-  const MIRA = { d: [[.66, .4], [.64, .44], [.68, .45]], m: [[.66, .55], [.7, .5], [.7, .55]] };
+  const MIRA = { d: [[.66, .4], [.66, .4], [.7, .36]], m: [[.66, .55], [.7, .5], [.7, .55]] };
   const ALT = { d: ['La casa y la pileta al atardecer', 'El gazebo sobre la pileta', 'La pileta y el deck'], m: ['La entrada con el estanque de nenúfares', 'El patio de las macetas', 'La fachada blanca'] };
   let modo = esDesktop() ? 'd' : 'm'; let idx = 0; let rest = 90, ancho = 32; let girando = false; let tGiro = 0;
   const src = (i) => { const [chica, grande] = LISTA[modo][i]; return innerWidth * (devicePixelRatio || 1) > (modo === 'd' ? 1000 : 700) ? grande : chica; };
