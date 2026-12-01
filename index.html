@@ -1,0 +1,236 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Posada del Faro · José Ignacio, Uruguay</title>
+<meta name="description" content="Posada frente al faro de José Ignacio, abierta todo el año desde 1991. Elegí tus noches, mirá el total y reservá directo con la casa.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Posada del Faro">
+<meta property="og:url" content="https://posada-del-faro.vercel.app/">
+<meta property="og:title" content="Posada del Faro · Reservá directo en José Ignacio">
+<meta property="og:description" content="Elegí tus noches, mirá el total y reservá directo. Abierta todo el año desde 1991.">
+<meta property="og:image" content="https://posada-del-faro.vercel.app/img/og.jpg?v=1">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:alt" content="El faro ilumina la casa blanca de la posada al atardecer">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://posada-del-faro.vercel.app/img/og.jpg?v=1">
+<meta name="theme-color" content="#12243A">
+<link rel="icon" href="img/faro.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/dmserif-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/hanken-400.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+  (function () {
+    var d = document.documentElement;
+    d.classList.add('js');
+    if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro');
+  })();
+</script>
+<link rel="stylesheet" href="css/faro.css?v=1">
+</head>
+<body>
+
+<nav class="indice" aria-label="Secciones">
+  <a href="#casa" data-sec="casa"><span>Casa</span><b>01</b></a>
+  <a href="#fechas" data-sec="fechas"><span>Fechas</span><b>02</b></a>
+  <a href="#cuenta" data-sec="cuenta"><span>La cuenta</span><b>03</b></a>
+</nav>
+
+<a class="flotante" href="#fechas" aria-label="Elegir fechas" hidden>
+  <svg viewBox="0 0 60 224" aria-hidden="true"><use href="#faro-dibujo"/></svg>
+  <span>Fechas</span>
+</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <g id="faro-dibujo">
+      <polygon points="14,224 46,224 38,68 22,68" fill="currentColor"/>
+      <rect x="16" y="60" width="28" height="8" fill="currentColor"/>
+      <rect x="22" y="36" width="16" height="24" fill="#F2C66D"/>
+      <polygon points="19,36 41,36 30,22" fill="currentColor"/>
+      <rect x="29" y="15" width="2" height="8" fill="currentColor"/>
+    </g>
+  </defs>
+</svg>
+
+<main>
+  <!-- 01 · HERO: el haz -->
+  <section class="hero" id="casa" data-sec="casa" aria-label="Posada del Faro">
+    <div class="hero__fotos" aria-hidden="true"></div>
+    <div class="hero__rayo" aria-hidden="true"></div>
+    <div class="hero__sombra" aria-hidden="true"></div>
+    <div class="hero__halo" aria-hidden="true"></div>
+    <svg class="hero__faro" viewBox="0 0 60 224" aria-hidden="true">
+      <polygon class="t" pathLength="1" points="14,224 46,224 38,68 22,68"/>
+      <rect class="t" pathLength="1" x="16" y="60" width="28" height="8"/>
+      <rect class="l" pathLength="1" x="22" y="36" width="16" height="24"/>
+      <line class="m" x1="30" y1="36" x2="30" y2="60"/>
+      <polygon class="t" pathLength="1" points="19,36 41,36 30,22"/>
+      <rect class="t" pathLength="1" x="29" y="15" width="2" height="8"/>
+    </svg>
+
+    <div class="hero__barra">
+      <span class="hero__nombre">Posada del Faro</span>
+      <span class="hero__coords">34°50′ S · 54°38′ O</span>
+      <span class="hero__vuelta" aria-hidden="true"><em>vuelta 1 de 3</em><i></i><i></i><i></i></span>
+    </div>
+
+    <div class="hero__texto">
+      <div class="hero__titulo">
+        <p class="kicker"><span class="linea"><span>José Ignacio · Uruguay · desde 1991</span></span></p>
+        <h1><span class="linea"><span>Posada</span></span><span class="linea"><span>del Faro</span></span></h1>
+        <p class="hero__bajada"><span class="linea"><span>Una casa blanca frente al faro, abierta todo el año. Elegí tus noches y mirá el total antes de escribirnos.</span></span></p>
+      </div>
+      <div class="hero__accion">
+        <a class="boton boton--claro" href="#fechas">Elegí tus fechas <span aria-hidden="true">→</span></a>
+        <span class="hero__desde">desde US$ 290 la noche · desayuno incluido</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 · EL MOTOR: tus noches con luz -->
+  <section class="motor" id="fechas" data-sec="fechas" aria-labelledby="motor-titulo">
+    <svg class="motor__haz" aria-hidden="true"><defs><linearGradient id="hz" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F2C66D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C66D" stop-opacity=".07"/></linearGradient><linearGradient id="hzv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2C66D" stop-opacity=".45"/><stop offset="1" stop-color="#F2C66D" stop-opacity=".05"/></linearGradient></defs><polygon class="motor__cuna"/></svg>
+    <div class="motor__halo" aria-hidden="true"></div>
+    <svg class="motor__faro" viewBox="0 0 60 224" aria-hidden="true"><use href="#faro-dibujo"/></svg>
+
+    <div class="motor__caja">
+      <header class="motor__cabeza rv">
+        <div>
+          <p class="kicker">02 · Fechas</p>
+          <h2 id="motor-titulo">Tus noches con luz</h2>
+        </div>
+        <div class="cats" role="tablist" aria-label="Categoría de habitación"></div>
+      </header>
+      <p class="cat-desc rv" id="cat-desc"></p>
+
+      <div class="cal rv">
+        <div class="cal__nav">
+          <button type="button" class="cal__flecha" data-mes="-1" aria-label="Mes anterior">←</button>
+          <p class="cal__ayuda" id="cal-ayuda">Tocá la noche en que llegás y después el día en que te vas.</p>
+          <button type="button" class="cal__flecha" data-mes="1" aria-label="Mes siguiente">→</button>
+        </div>
+        <div class="cal__meses" id="cal-meses"></div>
+      </div>
+      <ul class="cal__leyenda rv" id="cal-leyenda" aria-label="Tarifas por noche de los meses que ves"></ul>
+
+      <div class="ficha rv" aria-live="polite">
+        <div class="ficha__arriba">
+          <p class="ficha__fechas" id="f-fechas"></p>
+          <p class="ficha__linea" id="f-linea"></p>
+        </div>
+        <div class="ficha__medio">
+          <div class="ficha__plata">
+            <p class="ficha__total" id="f-total"></p>
+            <p class="ficha__cuenta" id="f-cuenta"></p>
+          </div>
+          <button type="button" class="boton boton--noche" id="f-reservar" data-abrir-reserva><span class="txt-largo">Reservar por WhatsApp</span><span class="txt-corto">Reservar</span> <span aria-hidden="true">→</span></button>
+        </div>
+        <div class="ficha__abajo">
+          <p class="ficha__sena" id="f-sena"></p>
+          <p class="ficha__aviso" id="f-aviso"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 · LA CUENTA (para el huésped) -->
+  <section class="cuenta" id="cuenta" data-sec="cuenta" aria-labelledby="cuenta-titulo">
+    <div class="cuenta__caja">
+      <header class="cuenta__cabeza rv">
+        <div>
+          <p class="kicker">03 · La cuenta</p>
+          <h2 id="cuenta-titulo">Tu estadía, sin sorpresas</h2>
+        </div>
+        <p class="cuenta__intro">Se arma sola con las noches que elegiste arriba. Reservás directo con la casa.</p>
+      </header>
+
+      <div class="cuenta__grilla">
+        <div class="ticket-marco rv"><span class="ticket-luz" aria-hidden="true"></span>
+        <article class="ticket" aria-label="Detalle de la estadía">
+          <header class="ticket__cabeza">
+            <h3 id="t-cat">Superior · 7 noches</h3>
+            <p class="ticket__fechas" id="t-fechas"></p>
+          </header>
+          <div class="ticket__corte" aria-hidden="true"></div>
+          <ul class="ticket__filas" id="t-filas"></ul>
+          <label class="ticket__cama">
+            <input type="checkbox" id="t-cama" data-cama>
+            <span class="switch" aria-hidden="true"></span>
+            <span>Sumar cama adicional <em>US$ 120 por noche</em></span>
+          </label>
+          <div class="ticket__corte" aria-hidden="true"></div>
+          <p class="ticket__total"><span>Total de la estadía</span><b id="t-total"></b></p>
+        </article></div>
+
+        <ol class="pasos">
+          <li class="rv"><span class="pasos__n">1</span><div><h3 id="p-sena-t"></h3><p id="p-sena-d"></p></div></li>
+          <li class="rv"><span class="pasos__n">2</span><div><h3>Llegás entre las 14:00 y las 21:00 hs</h3><p>Check-out a las 12:00 hs. El desayuno arranca a las 9:00 hs y no tiene hora de cierre: en tu habitación, el gazebo, la pileta o la biblioteca.</p></div></li>
+          <li class="rv"><span class="pasos__n">3</span><div><h3>Si tenés que cancelar</h3><p id="p-cancela"></p></div></li>
+        </ol>
+      </div>
+
+      <div class="cuenta__pie rv">
+        <p>Te escribe el equipo de la posada para confirmar la disponibilidad y cómo pagar la seña.</p>
+        <button type="button" class="boton boton--noche" data-abrir-reserva>Reservar por WhatsApp <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="pie__caja">
+    <div class="pie__marca">
+      <svg viewBox="0 0 60 224" aria-hidden="true"><use href="#faro-dibujo"/></svg>
+      <div>
+        <p class="pie__nombre">Posada del Faro</p>
+        <p class="pie__lema">Small hotel · Locally owned · Open year round since 1991</p>
+      </div>
+    </div>
+    <ul class="pie__datos">
+      <li><span>Dónde</span>Schickendantz esq. Paseo del Timonel, José Ignacio, Maldonado, Uruguay</li>
+      <li><span>WhatsApp</span><a href="https://wa.me/59897911704" target="_blank" rel="noopener">+598 97 911 704</a></li>
+      <li><span>Mail</span><a href="mailto:info@posadadelfaro.com">info@posadadelfaro.com</a></li>
+      <li><span>Horarios</span>Check-in 14:00 a 21:00 hs · check-out 12:00 hs</li>
+    </ul>
+  </div>
+  <p class="pie__credito">Sitio desarrollado por <a href="https://alejomfernandez.com.ar" target="_blank" rel="noopener">Alejo Martín Fernández</a></p>
+</footer>
+
+<!-- Popup de reserva -->
+<div class="modal" id="reserva" role="dialog" aria-modal="true" aria-labelledby="r-titulo" hidden>
+  <div class="modal__fondo" data-cerrar></div>
+  <div class="modal__hoja" role="document">
+    <button type="button" class="modal__x" data-cerrar aria-label="Cerrar">×</button>
+    <p class="kicker">Reserva directa</p>
+    <h2 id="r-titulo">Tu estadía en la posada</h2>
+    <div class="modal__resumen">
+      <p id="r-fechas"></p>
+      <p id="r-linea"></p>
+      <p class="modal__total"><span>Total</span><b id="r-total"></b></p>
+      <p class="modal__sena" id="r-sena"></p>
+    </div>
+    <form class="form" id="r-form" novalidate>
+      <label class="campo"><span>Tu nombre</span><input name="nombre" type="text" autocomplete="name" required placeholder="Nombre y apellido"></label>
+      <div class="form__fila">
+        <label class="campo"><span>Huéspedes</span>
+          <select name="huespedes"><option>1</option><option selected>2</option><option value="3">3 (con cama adicional)</option></select>
+        </label>
+        <label class="campo"><span>Llegás a eso de</span>
+          <select name="hora" id="r-hora"></select>
+        </label>
+      </div>
+      <label class="check"><input type="checkbox" name="cama" data-cama><span class="switch" aria-hidden="true"></span><span>Cama adicional · US$ 120 por noche</span></label>
+      <label class="campo"><span>¿Algo que tengamos que saber? <em>(opcional)</em></span><textarea name="nota" rows="2" placeholder="Celebramos un aniversario, llegamos con bebé…"></textarea></label>
+      <p class="form__error" id="r-error" aria-live="polite"></p>
+      <button type="submit" class="boton boton--noche boton--ancho">Enviar por WhatsApp <span aria-hidden="true">→</span></button>
+      <p class="form__nota">Se abre WhatsApp con tu pedido armado para la posada. La disponibilidad del calendario es de ejemplo.</p>
+    </form>
+  </div>
+</div>
+
+<script src="js/faro.js?v=1" defer></script>
+</body>
+</html>
