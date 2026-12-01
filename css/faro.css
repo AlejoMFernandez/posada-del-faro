@@ -404,3 +404,10 @@ html.con-intro.intro-lista { overflow: visible; overflow-x: clip; }
   .ticket__total b { font-size: 26px; }
   .ficha { padding: 16px; }
 }
+/* la ficha nunca corta el total */
+.ficha p.ficha__total { overflow: visible; text-overflow: clip; line-height: 1.12; }
+@media (min-width: 1100px) and (max-width: 1299px) {
+  .motor__caja { padding-left: clamp(250px, 22vw, 290px); grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+  .ficha__total { font-size: 34px; }
+}
+@media (max-width: 374px) { .ficha__total { font-size: 28px; } }

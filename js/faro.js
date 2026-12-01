@@ -153,11 +153,11 @@
     $$('.cat', elCats).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === S.cat)));
     elDesc.textContent = c.desc;
     F.total.classList.remove('cambio');
-    let aviso = 'Tocá otro día para cambiar · ocupación de ejemplo'; let alerta = false;
+    let aviso = 'Tocá otro día para cambiar las fechas'; let alerta = false;
     if (S.ci != null && S.co != null) {
       const q = cotizar(S.cat, S.ci, S.co, S.cama);
       F.fechas.textContent = `${corta(S.ci)}  →  ${corta(S.co)}`;
-      F.linea.textContent = `${q.noches} ${q.noches === 1 ? 'noche' : 'noches'} · ${c.nombre} · desayuno incluido`;
+      F.linea.textContent = `${q.noches} ${q.noches === 1 ? 'noche' : 'noches'} · ${c.nombre} · con desayuno`;
       F.total.textContent = plata(q.total);
       F.cuenta.textContent = q.grupos.length === 1 ? `${q.noches} × ${plata(q.grupos[0].precio)}${S.cama ? ' + cama' : ''}` : q.grupos.map((g) => `${g.n} × ${g.precio.toLocaleString('es-AR')}`).join(' + ') + (S.cama ? ' + cama' : '');
       F.sena.textContent = `Seña ${q.pct} %${q.nv ? ' (Año Nuevo)' : ''} · ${plata(q.sena)}`;
@@ -171,7 +171,7 @@
       F.fechas.textContent = S.ci != null ? `Llegás el ${corta(S.ci)}` : 'Tocá la noche en que llegás';
       F.linea.textContent = S.ci != null ? 'Ahora tocá el día en que te vas' : 'Después, el día en que te vas';
       F.total.textContent = 'US$ —';
-      F.cuenta.textContent = `${c.nombre} · desayuno incluido`;
+      F.cuenta.textContent = c.nombre;
       F.sena.textContent = 'Seña: 40 % desde 3 noches';
     }
     if (S.msg) { aviso = S.msg; alerta = true; }
