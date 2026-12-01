@@ -126,7 +126,7 @@
       const a = Math.max(p.a, desde), b = Math.min(p.b, hasta); const fa = fecha(a), fb = fecha(b);
       const rango = fa.getUTCMonth() === fb.getUTCMonth() ? `${fa.getUTCDate()}–${fb.getUTCDate()} ${MES[fb.getUTCMonth()]}` : `${fa.getUTCDate()} ${MES[fa.getUTCMonth()]} – ${fb.getUTCDate()} ${MES[fb.getUTCMonth()]}`;
       const corto = `${fa.getUTCDate()}/${fa.getUTCMonth() + 1}–${fb.getUTCDate()}/${fb.getUTCMonth() + 1}`;
-      return `<li><i style="background:${tbg[map.get(p)]}"></i><span><span class="solo-desk">${rango} · ${plata(p.p[S.cat])} la noche</span><span class="solo-celu">${corto} · ${p.p[S.cat].toLocaleString('es-AR')}</span></span></li>`;
+      return `<li><i style="background:${tbg[map.get(p)]}"></i><span><span class="solo-desk">${rango} · ${plata(p.p[S.cat])} la noche</span><span class="solo-celu">${corto} · ${plata(p.p[S.cat])} por noche</span></span></li>`;
     });
     items.push('<li class="ocupado"><i></i><span>Tachado: ocupada<span class="solo-desk"> (ejemplo)</span></span></li>');
     elLey.innerHTML = items.join('');
@@ -137,11 +137,11 @@
     const b = e.target.closest('.dia'); if (!b || b.disabled) return;
     const n = +b.dataset.n; S.msg = '';
     if (S.ci == null || S.co != null || n <= S.ci) {
-      if (ocupada(S.cat, n) || tarifa(S.cat, n) == null) { S.msg = 'Esa noche no está libre: elegí otra para llegar.'; pintar(); return; }
+      if (ocupada(S.cat, n) || tarifa(S.cat, n) == null) { S.msg = 'Esa noche está ocupada.'; pintar(); return; }
       S.ci = n; S.co = null;
     } else {
       let choca = false; for (let k = S.ci; k < n; k++) if (ocupada(S.cat, k)) choca = true;
-      if (choca) { S.msg = 'Hay noches ocupadas en el medio: elegí una salida antes.'; pintar(); return; }
+      if (choca) { S.msg = 'Hay noches ocupadas en el medio.'; pintar(); return; }
       if (n - S.ci > 30) { S.msg = 'Máximo 30 noches por reserva.'; pintar(); return; }
       S.co = n;
     }
@@ -153,15 +153,15 @@
     $$('.cat', elCats).forEach((b) => b.setAttribute('aria-selected', String(b.dataset.cat === S.cat)));
     elDesc.textContent = c.desc;
     F.total.classList.remove('cambio');
-    let aviso = 'Se envía por WhatsApp · disponibilidad de ejemplo'; let alerta = false;
+    let aviso = 'Reserva por WhatsApp · ocupación de ejemplo'; let alerta = false;
     if (S.ci != null && S.co != null) {
       const q = cotizar(S.cat, S.ci, S.co, S.cama);
       F.fechas.textContent = `${corta(S.ci)}  →  ${corta(S.co)}`;
       F.linea.textContent = `${q.noches} ${q.noches === 1 ? 'noche' : 'noches'} · ${c.nombre} · desayuno incluido`;
       F.total.textContent = plata(q.total);
       F.cuenta.textContent = q.grupos.length === 1 ? `${q.noches} × ${plata(q.grupos[0].precio)}${S.cama ? ' + cama' : ''}` : q.grupos.map((g) => `${g.n} × ${g.precio.toLocaleString('es-AR')}`).join(' + ') + (S.cama ? ' + cama' : '');
-      F.sena.textContent = `Seña para confirmar ${q.pct} %${q.nv ? ' (Año Nuevo)' : ''} · ${plata(q.sena)}`;
-      if (q.choca) { aviso = `Esas noches no están libres en ${c.nombre}: probá otra categoría.`; alerta = true; }
+      F.sena.textContent = `Seña ${q.pct} %${q.nv ? ' (Año Nuevo)' : ''} · ${plata(q.sena)}`;
+      if (q.choca) { aviso = `No está libre en ${c.nombre}: probá otra.`; alerta = true; }
       else if (q.noches < q.minimo) { aviso = `${q.nv ? 'Año Nuevo' : 'Carnaval'} pide ${q.minimo} noches como mínimo.`; alerta = true; }
       F.btn.disabled = !q.ok;
       if (q.ok) S.valido = { cat: S.cat, ci: S.ci, co: S.co };
@@ -172,7 +172,7 @@
       F.linea.textContent = S.ci != null ? 'Ahora tocá el día en que te vas' : 'Después, el día en que te vas';
       F.total.textContent = 'US$ —';
       F.cuenta.textContent = `${c.nombre} · desayuno incluido`;
-      F.sena.textContent = 'Seña: 100 % una noche, 50 % dos, 40 % tres o más';
+      F.sena.textContent = 'Seña: 40 % desde 3 noches';
     }
     if (S.msg) { aviso = S.msg; alerta = true; }
     F.aviso.textContent = aviso; F.aviso.classList.toggle('alerta', alerta);
@@ -194,6 +194,7 @@
     const cx = cal.left - r.left - 30, cy = top - 20; const kx = (W - lx) / Math.max(1, cx - lx); const yTop = ly + (cy - ly) * kx;
     const pts = esDesktop() ? [[lx, ly], [W, Math.max(-200, yTop)], [W, H], [cx, H]] : [[lx, ly], [0, top], [0, bot], [W, bot], [W, top]];
     cuna.setAttribute('points', pts.map((p) => p.map(Math.round).join(',')).join(' '));
+    const rg = $('#hzr'); rg.setAttribute('cx', Math.round(lx)); rg.setAttribute('cy', Math.round(ly)); rg.setAttribute('r', Math.round(Math.hypot(W, H)));
   }
   addEventListener('resize', () => { pintarMeses(); geometriaHero(); }, { passive: true });
 
@@ -270,6 +271,7 @@
     d: [['img/d-atardecer-900.webp', 'img/d-atardecer-1440.webp'], ['img/d-gazebo-900.webp', 'img/d-gazebo-1080.webp'], ['img/d-pileta-900.webp', 'img/d-pileta-1080.webp']],
     m: [['img/m-entrada-600.webp', 'img/m-entrada-900.webp'], ['img/m-patio-600.webp', 'img/m-patio-900.webp'], ['img/m-fachada-600.webp', 'img/m-fachada-900.webp']],
   };
+  const MIRA = { d: [[.66, .4], [.64, .44], [.68, .45]], m: [[.66, .55], [.7, .5], [.7, .55]] };
   const ALT = { d: ['La casa y la pileta al atardecer', 'El gazebo sobre la pileta', 'La pileta y el deck'], m: ['La entrada con el estanque de nenúfares', 'El patio de las macetas', 'La fachada blanca'] };
   let modo = esDesktop() ? 'd' : 'm'; let idx = 0; let rest = 90, ancho = 32; let girando = false; let tGiro = 0;
   const src = (i) => { const [chica, grande] = LISTA[modo][i]; return innerWidth * (devicePixelRatio || 1) > (modo === 'd' ? 1000 : 700) ? grande : chica; };
@@ -283,8 +285,8 @@
     const r = hero.getBoundingClientRect(), f = hFaro.getBoundingClientRect(); if (!r.width) return;
     const lx = f.left - r.left + f.width / 2, ly = f.top - r.top + f.height * 48 / 224;
     hero.style.setProperty('--lx', lx + 'px'); hero.style.setProperty('--ly', ly + 'px');
-    const tx = r.width * (esDesktop() ? .8 : 1), ty = r.height * (esDesktop() ? .3 : .4);
-    rest = Math.atan2(tx - lx, -(ty - ly)) * 180 / Math.PI; ancho = esDesktop() ? 34 : 38;
+    geo = { lx, ly, w: r.width, h: esDesktop() ? r.height : fotos.getBoundingClientRect().height };
+    rest = restDe(idx); ancho = esDesktop() ? 34 : 46;
     hero.style.setProperty('--w', ancho + 'deg');
     if (!girando) hero.style.setProperty('--a', rest + 'deg');
     const nuevo = esDesktop() ? 'd' : 'm';
@@ -294,21 +296,24 @@
     $('em', vuelta).textContent = `vuelta ${idx + 1} de 3`;
     $$('i', vuelta).forEach((x, k) => { x.className = k < idx ? 'ya' : k === idx ? 'ahora' : ''; });
   }
+  let geo = { lx: 0, ly: 0, w: 1, h: 1 };
+  function restDe(i) { const [fx, fy] = MIRA[modo][i]; return Math.atan2(geo.w * fx - geo.lx, -(geo.h * fy - geo.ly)) * 180 / Math.PI; }
   const suave = (t) => (t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   // Una vuelta entera del faro: la foto nueva aparece donde ya pasó la luz
-  function vueltaDeFaro(nueva, dur) {
+  function vueltaDeFaro(nueva, dur, destino) {
     return new Promise((fin) => {
-      girando = true; nueva.classList.add('entrando');
+      girando = true; nueva.classList.add('entrando'); const r0 = rest; const r1 = destino ?? rest;
       const s0 = rest - ancho / 2; nueva.style.setProperty('--s0', s0 + 'deg'); nueva.style.setProperty('--sw', '0deg');
       fotos.append(nueva);
-      const t0 = performance.now();
-      const paso = (t) => {
-        const k = Math.min(1, (t - t0) / dur); const g = suave(k) * 360;
-        hero.style.setProperty('--a', (rest + g) + 'deg'); nueva.style.setProperty('--sw', Math.min(360, g + ancho) + 'deg');
-        if (k < 1) requestAnimationFrame(paso);
-        else { nueva.classList.remove('entrando'); $$('.capa', fotos).forEach((c) => { if (c !== nueva) c.remove(); }); girando = false; hero.style.setProperty('--a', rest + 'deg'); fin(); }
+      const t0 = performance.now(); let listo = false;
+      const terminar = () => { if (listo) return; listo = true; rest = r1; nueva.classList.remove('entrando'); $$('.capa', fotos).forEach((c) => { if (c !== nueva) c.remove(); }); girando = false; hero.style.setProperty('--a', rest + 'deg'); fin(); };
+      const paso = () => {
+        if (listo) return; const k = Math.min(1, (performance.now() - t0) / dur); const g = suave(k) * 360;
+        hero.style.setProperty('--a', (r0 + g + (r1 - r0) * suave(k)) + 'deg'); nueva.style.setProperty('--sw', Math.min(360, g + ancho) + 'deg');
+        if (k < 1) requestAnimationFrame(paso); else terminar();
       };
       requestAnimationFrame(paso);
+      setTimeout(terminar, dur + 700); // si la pestaña no pinta (rAF pausado), igual termina
     });
   }
   let heroVisible = true;
@@ -323,7 +328,7 @@
       await new Promise((r) => setTimeout(r, 6500));
       if (!heroVisible || document.hidden || !modal.hidden) continue;
       const sig = (idx + 1) % 3; const c = capa(sig); await listaImg(c);
-      idx = sig; marcar(); await vueltaDeFaro(c, 2600);
+      idx = sig; marcar(); await vueltaDeFaro(c, 2600, restDe(sig));
     }
   }
 
@@ -334,7 +339,7 @@
     if (!html.classList.contains('con-intro')) { await cargada; fotos.append(primera); marcar(); return; }
     const k = esDesktop() ? 1 : .72; const espera = (ms) => new Promise((r) => setTimeout(r, ms * k));
     html.style.setProperty('--t1', (.6 * k) + 's');
-    requestAnimationFrame(() => html.classList.add('i-dibuja'));
+    setTimeout(() => html.classList.add('i-dibuja'), 20);
     await espera(600); html.classList.add('i-prende');
     await espera(450);
     await Promise.race([cargada, new Promise((r) => setTimeout(r, 900))]);
@@ -344,6 +349,7 @@
     await espera(780); html.classList.add('i-texto');
     await espera(500); html.classList.add('intro-lista');
     setTimeout(() => html.classList.remove('con-intro', 'i-dibuja', 'i-prende', 'i-barre', 'i-texto'), 1200);
+    if (document.hidden) html.classList.remove('con-intro');
   }
 
   /* ---------- Entradas, índice y botón flotante ---------- */
@@ -359,7 +365,7 @@
     es.forEach((e) => vistos.set(e.target.id, e.isIntersecting));
     const activa = ['cuenta', 'fechas', 'casa'].find((id) => vistos.get(id));
     $$('a', indice).forEach((a) => a.classList.toggle('activo', a.dataset.sec === activa));
-    indice.classList.toggle('claro', activa === 'cuenta');
+    indice.classList.toggle('claro', activa === 'cuenta'); indice.classList.toggle('oculto', activa === 'casa' || !activa);
     revisarFlotante();
   }, { rootMargin: '-45% 0px -45% 0px' });
   ['casa', 'fechas', 'cuenta'].forEach((id) => ioSec.observe($('#' + id)));

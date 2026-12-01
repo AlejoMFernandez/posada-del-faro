@@ -28,11 +28,11 @@
     if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) d.classList.add('con-intro');
   })();
 </script>
-<link rel="stylesheet" href="css/faro.css?v=1">
+<link rel="stylesheet" href="css/faro.css?v=3">
 </head>
 <body>
 
-<nav class="indice" aria-label="Secciones">
+<nav class="indice oculto" aria-label="Secciones">
   <a href="#casa" data-sec="casa"><span>Casa</span><b>01</b></a>
   <a href="#fechas" data-sec="fechas"><span>Fechas</span><b>02</b></a>
   <a href="#cuenta" data-sec="cuenta"><span>La cuenta</span><b>03</b></a>
@@ -79,7 +79,7 @@
 
     <div class="hero__texto">
       <div class="hero__titulo">
-        <p class="kicker"><span class="linea"><span>José Ignacio · Uruguay · desde 1991</span></span></p>
+        <p class="kicker"><span class="linea"><span>José Ignacio<span class="solo-desk"> · Uruguay</span> · desde 1991</span></span></p>
         <h1><span class="linea"><span>Posada</span></span><span class="linea"><span>del Faro</span></span></h1>
         <p class="hero__bajada"><span class="linea"><span>Una casa blanca frente al faro, abierta todo el año. Elegí tus noches y mirá el total antes de escribirnos.</span></span></p>
       </div>
@@ -92,7 +92,7 @@
 
   <!-- 02 · EL MOTOR: tus noches con luz -->
   <section class="motor" id="fechas" data-sec="fechas" aria-labelledby="motor-titulo">
-    <svg class="motor__haz" aria-hidden="true"><defs><linearGradient id="hz" x1="0" x2="1" y1="0" y2="0"><stop offset="0" stop-color="#F2C66D" stop-opacity=".55"/><stop offset="1" stop-color="#F2C66D" stop-opacity=".07"/></linearGradient><linearGradient id="hzv" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#F2C66D" stop-opacity=".45"/><stop offset="1" stop-color="#F2C66D" stop-opacity=".05"/></linearGradient></defs><polygon class="motor__cuna"/></svg>
+    <svg class="motor__haz" aria-hidden="true"><defs><radialGradient id="hzr" gradientUnits="userSpaceOnUse" cx="0" cy="0" r="1400"><stop offset="0" stop-color="#FFE7B0" stop-opacity=".5"/><stop offset=".45" stop-color="#F2C66D" stop-opacity=".2"/><stop offset="1" stop-color="#F2C66D" stop-opacity=".09"/></radialGradient></defs><polygon class="motor__cuna"/></svg>
     <div class="motor__halo" aria-hidden="true"></div>
     <svg class="motor__faro" viewBox="0 0 60 224" aria-hidden="true"><use href="#faro-dibujo"/></svg>
 
@@ -231,6 +231,6 @@
   </div>
 </div>
 
-<script src="js/faro.js?v=1" defer></script>
+<script src="js/faro.js?v=3" defer></script>
 </body>
 </html>
